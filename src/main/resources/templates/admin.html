@@ -3,16 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <title>Страница администратора</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
 
-<h1>Страница администратора</h1>
+<nav class="navbar navbar-dark bg-dark px-3">
+    <span class="navbar-text text-white">
+        admin@mail.ru with roles: ADMIN USER
+    </span>
 
-<p>Добро пожаловать, администратор!</p>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit"
+                class="btn btn-link text-secondary text-decoration-none">
+            Logout
+        </button>
+    </form>
+</nav>
 
-<h2>Список пользователей</h2>
+<div class="container-fluid">
 
-<table border="1">
+    <div class="row">
+
+        <div class="col-2 bg-white">
+            <ul class="nav flex-column mt-3">
+                <li class="nav-item">
+                    <a class="nav-link active bg-primary text-white"
+                       th:href="@{/admin}">Admin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/user}">User</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-10">
+
+ <h1 class="mt-3">Admin panel</h1>
+
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#users-table">Users table</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#new-user">New User</a>
+                </li>
+            </ul>
+
+
+
+            <div class="card" id="users-table">
+                <div class="card-header">
+                    All users
+                </div>
+                <div class="card-body">
+
+
+
+    <table class="table table-striped table-bordered">
     <tr>
         <th>ID</th>
         <th>Имя</th>
@@ -32,36 +81,49 @@
         <td>
             <form th:action="@{/admin/delete}" method="post">
                 <input type="hidden" name="id" th:value="${user.id}">
-                <input type="submit" value="Удалить">
+                <input type="submit"
+                       value="Delete"
+                       class="btn btn-danger btn-sm">
             </form>
         </td>
         <td>
-            <a th:href="@{/admin/edit(id=${user.id})}">Редактировать</a>
+            <a th:href="@{/admin/edit(id=${user.id})}"
+               class="btn btn-info btn-sm text-white">
+                Edit
+            </a>
         </td>
     </tr>
 
 </table>
+                </div>
+            </div>
 
-<h2>Добавить пользователя</h2>
 
-<form th:action="@{/admin/add}" method="post">
+
+            <div class="card mt-3" id="new-user">
+                <div class="card-header">
+                    Add new user
+                </div>
+                <div class="card-body">
+
+                    <form th:action="@{/admin/add}" method="post" class="w-50 mx-auto text-center">
     Имя:
-    <input type="text" name="name"><br><br>
+    <input type="text" name="name" class="form-control">
 
     Фамилия:
-    <input type="text" name="lastName"><br><br>
+    <input type="text" name="lastName" class="form-control">
 
     Возраст:
-    <input type="number" name="age"><br><br>
+    <input type="number" name="age" class="form-control">
 
     Логин:
-    <input type="text" name="username"><br><br>
+    <input type="text" name="username" class="form-control">
 
     Пароль:
-    <input type="password" name="password"><br><br>
+    <input type="password" name="password" class="form-control">
 
     Роль:
-    <select name="roleId">
+    <select name="roleId" class="form-select">
         <option th:each="role : ${roles}"
                 th:value="${role.id}"
                 th:text="${role.name}">
@@ -69,11 +131,16 @@
     </select>
     <br><br>
 
-    <input type="submit" value="Добавить">
+                        <input type="submit"
+                               value="Add new user"
+                               class="btn btn-success mt-3">
 </form>
+                </div>
+            </div>
 
-<form th:action="@{/logout}" method="post">
-    <input type="submit" value="Выйти"/>
-</form>
+</div>
+    </div>
+</div>
+
 </body>
 </html>

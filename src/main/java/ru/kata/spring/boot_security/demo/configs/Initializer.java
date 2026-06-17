@@ -41,17 +41,20 @@ public class Initializer implements CommandLineRunner {
             userRole.setName("ROLE_USER");
             roleRepository.save(userRole);
         }
-        if (userRepository.findUserByUsername("admin") == null) {
-            User admin = new User();
-            admin.setName("Admin");
-            admin.setLastName("Admin");
-            admin.setAge(30);
-            admin.setUsername("admin");
-            admin.setPassword(passwordEncoder.encode("admin"));
-            admin.setRoles(Set.of(adminRole));
+        User admin = userRepository.findUserByUsername("admin");
 
-            userRepository.save(admin);
+        if (admin == null) {
+            admin = new User();
         }
+
+        admin.setName("Admin");
+        admin.setLastName("Admin");
+        admin.setAge(30);
+        admin.setUsername("admin");
+        admin.setPassword(passwordEncoder.encode("admin"));
+        admin.setRoles(Set.of(adminRole));
+
+        userRepository.save(admin);
 
         if (userRepository.findUserByUsername("user") == null) {
             User user = new User();
